@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests FOL - 2º Gráfica Publicitaria</title>
+    <style>
+        :root {
+            --color-bg-base: #0f172a;
+            --color-bg-elevated: #1e293b;
+            --color-bg-surface: #334155;
+            --color-text-primary: #f1f5f9;
+            --color-text-secondary: #cbd5e1;
+            --color-primary: #38bdf8;
+            --color-primary-hover: #0ea5e9;
+            --color-success: #10b981;
+            --color-error: #ef4444;
+            --color-warning: #f59e0b;
+            --color-neutral: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--color-bg-base);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: var(--color-bg-elevated);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+        }
+
+        .test-selector {
+            background: var(--color-bg-elevated);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .selector-content {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            background: var(--color-bg-surface);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:hover {
+            background: var(--color-bg-base);
+        }
+
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn {
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-bg-base);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-surface);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-bg-base);
+        }
+
+        .question-container {
+            background: var(--color-bg-elevated);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .question-container:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: var(--color-primary);
+            color: var(--color-bg-base);
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 8px;
+            min-width: 50px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-left: 65px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: var(--color-bg-surface);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: var(--color-bg-base);
+            border-color: var(--color-primary);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--color-primary);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: 400;
+            color: var(--color-text-secondary);
+        }
+
+        .results-container {
+            background: var(--color-bg-elevated);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .final-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin: 20px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--color-success);
+        }
+
+        .result-card.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--color-error);
+        }
+
+        .result-card.unanswered {
+            background: rgba(100, 116, 139, 0.1);
+            border: 2px solid var(--color-neutral);
+        }
+
+        .result-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .result-card.correct .result-number {
+            color: var(--color-success);
+        }
+
+        .result-card.incorrect .result-number {
+            color: var(--color-error);
+        }
+
+        .result-card.unanswered .result-number {
+            color: var(--color-neutral);
+        }
+
+        .result-label {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .review-section {
+            margin-top: 40px;
+        }
+
+        .review-title {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .review-question {
+            background: var(--color-bg-surface);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-neutral);
+        }
+
+        .review-question.correct {
+            border-left-color: var(--color-success);
+        }
+
+        .review-question.incorrect {
+            border-left-color: var(--color-error);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .review-status.correct {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .review-status.incorrect {
+            background: var(--color-error);
+            color: white;
+        }
+
+        .review-status.unanswered {
+            background: var(--color-neutral);
+            color: white;
+        }
+
+        .review-options {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .review-option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            background: var(--color-bg-elevated);
+        }
+
+        .review-option.correct-answer {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--color-success);
+            font-weight: 600;
+        }
+
+        .review-option.user-wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid var(--color-error);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .selector-content {
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+            }
+
+            .question-number {
+                min-width: 40px;
+                padding: 6px 12px;
+            }
+
+            .options {
+                margin-left: 0;
+            }
+
+            .final-score {
+                font-size: 3rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Tests FOL - Formación y Orientación Laboral</h1>
+            <p class="subtitle">2º Gráfica Publicitaria - Segundo Trimestre</p>
+            <p class="subtitle">Temas 7, 9, 10, 11, 12 y 13</p>
+        </header>
+
+        <div id="testSelector" class="test-selector">
+            <div class="selector-content">
+                <label for="testType">Tipo de test:</label>
+                <select id="testType" onchange="updateTestOptions()">
+                    <option value="">-- Elige tipo de test --</option>
+                    <option value="all">Repaso de todos los temas</option>
+                    <option value="tema7">Solo Tema 7 - Marketing</option>
+                    <option value="tema9">Solo Tema 9 - Formas Jurídicas</option>
+                    <option value="tema10">Solo Tema 10 - Producción</option>
+                    <option value="tema11">Solo Tema 11 - Financiación</option>
+                    <option value="tema12">Solo Tema 12 - Recursos Humanos</option>
+                    <option value="tema13">Solo Tema 13 - Propiedad Intelectual</option>
+                </select>
+                
+                <label for="testNumber">Selecciona el test:</label>
+                <select id="testNumber">
+                    <option value="">-- Primero elige tipo de test --</option>
+                </select>
+                <button class="btn btn-primary" onclick="startTest()">Comenzar Test</button>
+            </div>
+        </div>
+
+        <div id="testContainer" class="hidden"></div>
+
+        <div id="resultsContainer" class="hidden"></div>
+    </div>
+
+    <script>
+        const questionBank = [
+            {tema: 7, pregunta: "¿Qué es el Marketing según el tema 7?", opciones: ["Un conjunto de actividades para satisfacer demandas del mercado y mejorar la comercialización", "Solo publicidad en redes sociales", "Únicamente ventas directas", "Gestión de recursos humanos"], correcta: 0},
+            {tema: 7, pregunta: "¿Cuáles son las 4 P del Marketing Mix?", opciones: ["Promoción, Precio, Producto, Punto de venta", "Planificación, Personas, Precio, Publicidad", "Producto, Personal, Promoción, Planificación", "Precio, Provisión, Promoción, Producto"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué representa el nivel básico de un producto?", opciones: ["La necesidad que desea satisfacer el consumidor", "Las características técnicas del producto", "El valor añadido del producto", "El servicio postventa"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué son los productos tangibles?", opciones: ["Bienes físicos que pueden ser duraderos o no duraderos", "Solo servicios", "Únicamente productos digitales", "Productos sin valor comercial"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es una marca única?", opciones: ["Todos los productos se venden con el mismo nombre", "Cada producto tiene su propia marca", "Productos de segunda calidad", "Marcas de distribuidores"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es una marca blanca?", opciones: ["Marca de cadenas de distribución que venden productos de distintos fabricantes", "Marca internacional", "Marca de lujo", "Marca desconocida"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué estrategia de precio consiste en vender a precio alto inicialmente y luego bajar?", opciones: ["Descremación", "Penetración", "Gancho", "Discriminación"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué estrategia de precio usa cifras impares para dar sensación de menor coste?", opciones: ["Psicológica", "Prestigio", "Único", "Paquete"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es el merchandising?", opciones: ["Actividades para destacar el producto en el punto de venta", "Solo publicidad en televisión", "Descuentos permanentes", "Venta telefónica"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué son las relaciones públicas en marketing?", opciones: ["Actividades para crear imagen positiva hacia el exterior", "Solo venta directa", "Publicidad en medios", "Descuentos a clientes"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué canal de distribución es el más corto?", opciones: ["Del productor al consumidor directamente", "Productor-mayorista-minorista-consumidor", "Productor-minorista-consumidor", "Todos tienen la misma longitud"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué estrategia de distribución busca el mayor número posible de puntos de venta?", opciones: ["Intensiva", "Selectiva", "Exclusiva", "Extensiva"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué implica la estrategia de distribución exclusiva?", opciones: ["Un único minorista o muy reducido número", "Todos los establecimientos posibles", "Solo tiendas especializadas", "Venta online únicamente"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es la quinta P del marketing?", opciones: ["Personas - Atención al cliente", "Planificación", "Publicidad", "Productividad"], correcta: 0},
+            {tema: 7, pregunta: "¿Cuál NO es una clave para la atención al cliente según el tema?", opciones: ["Prometer más de lo que se puede cumplir", "Cumplir todas las promesas", "Seguimiento al cliente", "Resolver problemas de inmediato"], correcta: 0},
+
+            {tema: 9, pregunta: "¿Qué es la forma jurídica de una empresa?", opciones: ["La modalidad legal para llevar a cabo una actividad económica", "El nombre comercial", "La ubicación física", "El número de empleados"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué significa responsabilidad ilimitada?", opciones: ["Afecta al patrimonio empresarial y personal", "Solo al patrimonio empresarial", "No hay responsabilidad", "Solo responsabilidad fiscal"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuál es el capital mínimo para una sociedad limitada tradicional?", opciones: ["3000 euros", "1 euro", "60000 euros", "No hay mínimo"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué tipo de responsabilidad tiene el empresario individual?", opciones: ["Ilimitada frente a terceros", "Limitada al capital aportado", "Sin responsabilidad", "Compartida con el Estado"], correcta: 0},
+            {tema: 9, pregunta: "¿Por qué impuesto tributa el empresario individual?", opciones: ["IRPF", "Impuesto de Sociedades", "IVA únicamente", "No tributa"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué es un emprendedor de responsabilidad limitada?", opciones: ["Empresario individual que no responde con su vivienda habitual hasta 300000 euros", "Una sociedad limitada", "Un autónomo sin responsabilidad", "Una cooperativa"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuántos socios mínimo requiere una comunidad de bienes?", opciones: ["2", "1", "3", "5"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué tipo de responsabilidad tienen los comuneros en una comunidad de bienes?", opciones: ["Ilimitada en proporción a su participación", "Limitada al capital", "Sin responsabilidad", "Solidaria total"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuál es el capital mínimo inicial de una Sociedad Limitada Nueva Empresa?", opciones: ["1 euro (aunque debe alcanzar 3000 euros)", "3000 euros", "60000 euros", "No hay mínimo"], correcta: 0},
+            {tema: 9, pregunta: "¿Cómo se divide el capital en una sociedad limitada?", opciones: ["En participaciones", "En acciones", "En bonos", "En cuotas"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuál es el capital mínimo de una sociedad anónima?", opciones: ["60000 euros", "3000 euros", "1 euro", "30000 euros"], correcta: 0},
+            {tema: 9, pregunta: "¿Cómo se divide el capital en una sociedad anónima?", opciones: ["En acciones que pueden venderse libremente", "En participaciones", "En bonos", "No se divide"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuántos socios mínimo requiere una cooperativa?", opciones: ["3", "1", "2", "5"], correcta: 0},
+            {tema: 9, pregunta: "¿Cómo funciona el régimen de la cooperativa?", opciones: ["Democrático, cada socio un voto", "Por capital aportado", "Por antigüedad", "Por jerarquía"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué porcentaje mínimo del capital debe ser propiedad de trabajadores en una sociedad laboral?", opciones: ["51%", "33%", "75%", "100%"], correcta: 0},
+            {tema: 9, pregunta: "¿Cuántos socios mínimo necesita una sociedad laboral?", opciones: ["3", "1", "2", "5"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué documento certifica que el nombre de sociedad no existe ya?", opciones: ["Certificación negativa del nombre del Registro Mercantil Central", "DNI", "Escritura pública", "NIF"], correcta: 0},
+            {tema: 9, pregunta: "¿Dónde se solicita el NIF de la empresa?", opciones: ["Agencia Tributaria", "Registro Mercantil", "Ayuntamiento", "Seguridad Social"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué es el IAE?", opciones: ["Impuesto de Actividades Económicas", "Impuesto de Ahorro Empresarial", "Impuesto Anual Especial", "Índice de Actividad Empresarial"], correcta: 0},
+            {tema: 9, pregunta: "¿Quién paga el IAE?", opciones: ["Empresas que facturan más de 1 millón de euros", "Todas las empresas", "Solo autónomos", "Nadie, está abolido"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué licencia permite ejercer actividad comercial en un local?", opciones: ["Licencia de actividad", "Licencia de obras", "Licencia fiscal", "Licencia laboral"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué es el DUE?", opciones: ["Documento Único Electrónico para constitución de empresas", "Declaración Única Empresarial", "Documento Unificado Estatal", "Declaración Universal Electrónica"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué es el RETA?", opciones: ["Régimen Especial de Trabajadores Autónomos", "Registro Estatal de Trabajadores Asalariados", "Régimen Especial Tributario Anual", "Red Española de Trabajo Autónomo"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué son los PAE?", opciones: ["Puntos de Atención al Emprendedor", "Programas de Ayuda Empresarial", "Planes de Apoyo Económico", "Plataformas de Asesoría Estatal"], correcta: 0},
+            {tema: 9, pregunta: "¿Dónde se inscriben los libros contables?", opciones: ["Registro Mercantil", "Agencia Tributaria", "Ayuntamiento", "Notaría"], correcta: 0},
+
+            {tema: 10, pregunta: "¿Qué es el plan de producción?", opciones: ["Documento que concreta productos, procesos y medios necesarios", "Plan de marketing", "Plan financiero", "Organigrama empresarial"], correcta: 0},
+            {tema: 10, pregunta: "¿Cuáles son las 3 funciones del aprovisionamiento?", opciones: ["Compras, almacenamiento y gestión de inventario", "Compras, ventas y distribución", "Producción, almacén y envío", "Pedidos, pagos y recepción"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué factor NO es principal para seleccionar proveedores?", opciones: ["Color del logotipo", "Precio y descuentos", "Calidad del suministro", "Rapidez en plazos de entrega"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué es el stock de seguridad?", opciones: ["Cantidad mínima de existencias para pedidos imprevistos", "Cantidad máxima permitida", "Stock a la venta", "Stock obsoleto"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué es el punto de pedido?", opciones: ["Nivel de stock en el cual solicitar pedido", "Lugar donde se hacen pedidos", "Momento del día para pedir", "Sistema de pedidos online"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué indica el coste según el tema 10?", opciones: ["Cantidad de dinero dedicada a creación de bienes o servicios", "Precio de venta", "Beneficio obtenido", "Impuestos a pagar"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué son los costes fijos?", opciones: ["Independientes del volumen de producción", "Que varían con la producción", "Solo materias primas", "Solo salarios"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué son los costes variables?", opciones: ["Van en paralelo con el volumen de actividad", "Son constantes", "Solo gastos financieros", "Solo impuestos"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué son los costes directos?", opciones: ["Se identifican plenamente con un producto concreto", "No se pueden atribuir directamente", "Solo costes de personal", "Costes administrativos"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué es el umbral de rentabilidad o punto muerto?", opciones: ["Cantidad de ventas que cubre todos los costes con beneficio cero", "Punto máximo de beneficio", "Cantidad mínima a producir", "Nivel de pérdidas aceptable"], correcta: 0},
+            {tema: 10, pregunta: "¿Cuál es un ejemplo de coste fijo?", opciones: ["Alquiler del local", "Materias primas", "Comisiones por venta", "Transporte de productos"], correcta: 0},
+            {tema: 10, pregunta: "¿Cuál es un ejemplo de coste variable?", opciones: ["Compra de materias primas", "Seguro del local", "Cuota de autónomos", "Intereses de préstamo"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué NO es un gasto según el tema 10?", opciones: ["Compra de maquinaria (es inversión)", "Recibo de luz", "Alquiler", "Material de oficina"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué son las inversiones?", opciones: ["Compra de bienes duraderos que se usan más de un año", "Gastos mensuales", "Solo préstamos bancarios", "Costes variables"], correcta: 0},
+            {tema: 10, pregunta: "Según el punto muerto, ¿qué pasa cuando IT = CT?", opciones: ["Beneficio es cero", "Beneficio máximo", "Pérdidas", "Punto de cierre"], correcta: 0},
+
+            {tema: 11, pregunta: "¿Qué es un gasto según el tema 11?", opciones: ["Compra de bien o servicio de uso menor a un año", "Compra de maquinaria", "Inversión duradera", "Capital social"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es una inversión?", opciones: ["Compra de bien duradero que se usa más de un año", "Gasto mensual", "Pago a proveedores", "Préstamo bancario"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es la amortización?", opciones: ["Pérdida de valor de una inversión con el tiempo", "Incremento de valor", "Pago de deudas", "Beneficio acumulado"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es la financiación?", opciones: ["Obtención de recursos económicos para inversiones y gastos", "Solo préstamos bancarios", "Venta de productos", "Pago a proveedores"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son fuentes de financiación propias?", opciones: ["Que no se deben devolver a nadie", "Préstamos bancarios", "Créditos a proveedores", "Leasing"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son fuentes de financiación ajenas?", opciones: ["Que deben devolverse", "Capital de socios", "Reservas", "Autofinanciación"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es capitalizar el paro?", opciones: ["Cobrar la prestación de una vez para trabajo por cuenta propia", "Perder el derecho al paro", "Aumentar la cuantía del paro", "Solicitar más meses de paro"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son los business angels?", opciones: ["Particulares que aportan capital y experiencia a empresas iniciales", "Bancos especializados", "Organismos públicos", "Empresas de seguros"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son las sociedades de capital riesgo?", opciones: ["Empresas que invierten temporalmente en otras con potencial de crecimiento", "Bancos tradicionales", "Aseguradoras", "Cooperativas"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son las subvenciones públicas?", opciones: ["Dinero a fondo perdido de organismos públicos", "Préstamos estatales", "Créditos sin interés", "Ayudas que hay que devolver"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son las reservas en autofinanciación?", opciones: ["Beneficios no distribuidos entre propietarios", "Préstamos internos", "Capital inicial", "Deudas acumuladas"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es un préstamo bancario?", opciones: ["Cantidad de dinero concedida a cambio de intereses en plazo determinado", "Dinero sin intereses", "Subvención estatal", "Capital social"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué diferencia hay entre préstamo y crédito bancario?", opciones: ["En crédito solo pagas por lo usado; en préstamo por todo", "Son lo mismo", "El crédito es más caro", "El préstamo no tiene intereses"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es el leasing?", opciones: ["Alquiler con opción a compra al final", "Compra directa", "Préstamo bancario", "Subvención"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué diferencia al renting del leasing?", opciones: ["Renting incluye mantenimiento y sin opción de compra", "Son lo mismo", "Renting es más barato", "Leasing incluye seguros"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son las líneas ICO?", opciones: ["Ayudas públicas del Instituto de Crédito Oficial", "Préstamos privados", "Seguros estatales", "Subvenciones europeas"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es el plan de tesoría?", opciones: ["Anotación mensual de entradas y salidas de dinero previstas", "Balance de situación", "Cuenta de resultados", "Plan de inversiones"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué mide la liquidez?", opciones: ["Capacidad de hacer frente a deudas a corto plazo", "Beneficios totales", "Capital social", "Inversiones realizadas"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es la cuenta de resultados?", opciones: ["Documento que indica beneficio o pérdida generado", "Lista de inversiones", "Plan de tesorería", "Balance patrimonial"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué refleja el balance de situación?", opciones: ["Situación del patrimonio en un día concreto", "Beneficios del año", "Gastos mensuales", "Inversiones futuras"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es el activo en un balance?", opciones: ["Bienes y derechos que posee la empresa", "Deudas de la empresa", "Beneficios", "Gastos"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es el pasivo en un balance?", opciones: ["Obligaciones que debe la empresa", "Bienes de la empresa", "Beneficios", "Capital social únicamente"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué es el patrimonio neto?", opciones: ["Diferencia entre activo y pasivo", "Total de deudas", "Total de bienes", "Capital inicial"], correcta: 0},
+            {tema: 11, pregunta: "¿Cuál es la ecuación del balance?", opciones: ["Activo = Pasivo + Patrimonio Neto", "Activo = Pasivo", "Activo + Pasivo = Patrimonio", "Activo - Pasivo = 0"], correcta: 0},
+
+            {tema: 12, pregunta: "¿Qué es el plan de recursos humanos?", opciones: ["Planificación de necesidades de personal", "Lista de proveedores", "Plan de marketing", "Presupuesto financiero"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué incluye el reclutamiento de personal?", opciones: ["Búsqueda de candidatos para cubrir puestos", "Formación de empleados", "Evaluación de desempeño", "Cálculo de nóminas"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es la selección de personal?", opciones: ["Proceso de elegir al candidato más adecuado", "Publicar ofertas de empleo", "Firmar contratos", "Pagar salarios"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué documento describe funciones y requisitos de un puesto?", opciones: ["Descripción del puesto de trabajo", "Contrato laboral", "Nómina", "Currículum"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es la formación continua?", opciones: ["Actualización de conocimientos de trabajadores", "Formación inicial obligatoria", "Solo para directivos", "Formación en universidades"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es la motivación laboral?", opciones: ["Factores que impulsan a trabajadores a esforzarse", "Solo salario", "Horario de trabajo", "Uniforme de empresa"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué tipo de motivación es el salario?", opciones: ["Motivación extrínseca", "Motivación intrínseca", "Motivación social", "No es motivación"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es un organigrama?", opciones: ["Representación gráfica de estructura de empresa", "Lista de empleados", "Plan de ventas", "Balance financiero"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué representa una estructura jerárquica?", opciones: ["Niveles de autoridad y responsabilidad", "Distribución geográfica", "Productos de la empresa", "Clientes principales"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es la comunicación interna?", opciones: ["Flujo de información dentro de la empresa", "Publicidad externa", "Relaciones con clientes", "Marketing digital"], correcta: 0},
+
+            {tema: 13, pregunta: "¿Qué protege la propiedad intelectual?", opciones: ["Obras literarias, artísticas y científicas", "Inventos técnicos", "Marcas comerciales", "Diseños industriales"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué protege la propiedad industrial?", opciones: ["Invenciones, signos distintivos y diseños industriales", "Solo obras artísticas", "Libros y novelas", "Software únicamente"], correcta: 0},
+            {tema: 13, pregunta: "¿Desde cuándo tiene derechos el autor de una obra intelectual?", opciones: ["Desde el momento en que realiza su obra", "Al registrarla", "Al publicarla", "A los 10 años"], correcta: 0},
+            {tema: 13, pregunta: "¿Cuándo se adquieren derechos de propiedad industrial?", opciones: ["Al concederse la propiedad por autoridad competente", "Al crear la invención", "Al usarla comercialmente", "Nunca"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué protegen las patentes?", opciones: ["Invenciones técnicas susceptibles de reproducción industrial", "Obras artísticas", "Marcas comerciales", "Libros"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué protegen las marcas?", opciones: ["Signos distintivos que identifican productos o servicios", "Inventos técnicos", "Novelas", "Diseños artísticos"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué es un diseño industrial?", opciones: ["Protección de la apariencia externa de productos", "Proceso de fabricación", "Marca comercial", "Patente técnica"], correcta: 0},
+            {tema: 13, pregunta: "¿Dónde se registra la propiedad industrial en España?", opciones: ["Oficina Española de Patentes y Marcas (OEPM)", "Registro Civil", "Agencia Tributaria", "Ministerio de Cultura"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué es la OMPI?", opciones: ["Organización Mundial de la Propiedad Intelectual", "Oficina de Marcas Productivas Industriales", "Organización de Modelos Productivos Internacionales", "Oficina Mundial de Patentes Iberoamericanas"], correcta: 0},
+            {tema: 13, pregunta: "¿Es obligatorio registrar una obra intelectual?", opciones: ["No, pero es recomendable para probar autoría", "Sí, siempre obligatorio", "Solo si se vende", "Solo obras comerciales"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué otorga la propiedad industrial?", opciones: ["Derecho exclusivo a fabricar y comercializar", "Solo derecho moral", "Permiso temporal", "Ningún derecho especial"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué diferencia principal hay entre propiedad intelectual e industrial?", opciones: ["Intelectual protege obras creativas; industrial protege inventos y signos", "Son lo mismo", "Industrial es más barata", "Intelectual es obligatoria"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué son los modelos de utilidad?", opciones: ["Protección de inventos o perfeccionamientos con utilidad práctica", "Diseños estéticos", "Marcas de fábrica", "Obras literarias"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué protegen las topografías de semiconductores?", opciones: ["Esquema de trazado de circuitos integrados", "Diseño de productos", "Marcas electrónicas", "Software"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué organismo gestiona marcas a nivel europeo?", opciones: ["EUIPO - Oficina de Propiedad Intelectual de la Unión Europea", "OEPM", "OMPI", "OEP"], correcta: 0},
+
+            {tema: 7, pregunta: "¿Qué nivel de producto incluye el servicio postventa y garantía?", opciones: ["Nivel ampliado", "Nivel básico", "Nivel formal", "No es un nivel"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué estrategia de precio pone productos baratos como reclamo aunque no den beneficio?", opciones: ["Gancho", "Penetración", "Prestigio", "Paquete"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es la fidelización en marketing?", opciones: ["Conservar al cliente para que no vaya a la competencia", "Atraer nuevos clientes", "Publicidad masiva", "Descuentos permanentes"], correcta: 0},
+            {tema: 7, pregunta: "¿Cuál es el objetivo principal de la publicidad?", opciones: ["Informar, aumentar ventas, fidelizar, crear imagen de marca", "Solo vender más", "Gastar presupuesto", "Aparecer en televisión"], correcta: 0},
+            {tema: 7, pregunta: "¿Qué es la venta directa?", opciones: ["Trabajo de vendedores con cliente directamente", "Venta online", "Venta en tienda sin personal", "Distribución mayorista"], correcta: 0},
+
+            {tema: 9, pregunta: "¿Qué ventaja tiene el empresario individual?", opciones: ["Muy sencillo de constituir y gestionar", "Responsabilidad limitada", "Acceso a grandes inversiones", "Muchos socios"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué inconveniente tiene el empresario individual?", opciones: ["Responsabilidad ilimitada incluso patrimonio conyugal", "Mucha burocracia", "Capital mínimo alto", "Muchos impuestos siempre"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué ventaja tiene la sociedad limitada?", opciones: ["Responsabilidad limitada al capital aportado", "No necesita registro", "Sin impuestos", "Capital mínimo alto"], correcta: 0},
+            {tema: 9, pregunta: "¿Pueden cotizar los socios de cooperativa por Régimen General?", opciones: ["Sí, tienen opción de elegir", "No, solo RETA", "Solo si son menos de 5", "Depende de los beneficios"], correcta: 0},
+            {tema: 9, pregunta: "¿Qué debe hacer un emprendedor de responsabilidad limitada?", opciones: ["Inscribir en Registro Mercantil y de Propiedad el inmueble excluido", "Solo darse de alta en autónomos", "Nada especial", "Pagar impuesto especial"], correcta: 0},
+
+            {tema: 10, pregunta: "¿Cuál es el objetivo de reducir existencias en almacén?", opciones: ["Reducir costes de almacenamiento", "Vender más rápido", "Tener menos productos", "Despedir personal"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué se debe asegurar en gestión de inventarios?", opciones: ["Disponibilidad de existencias en momento justo sin rotura de stock", "Almacén siempre lleno", "Comprar todo barato", "Vender todo rápido"], correcta: 0},
+            {tema: 10, pregunta: "¿Cuál es ejemplo de inversión según el tema?", opciones: ["Compra de vehículo de empresa", "Pago de luz mensual", "Compra de folios", "Alquiler"], correcta: 0},
+            {tema: 10, pregunta: "¿Qué determina el stock máximo?", opciones: ["Espacio y costes de almacenamiento", "Ventas del mes", "Precio de productos", "Número de empleados"], correcta: 0},
+            {tema: 10, pregunta: "En la fórmula del punto muerto, ¿qué significa CVu?", opciones: ["Coste variable unitario", "Coste variable único", "Cantidad vendida útil", "Capital variable usado"], correcta: 0},
+
+            {tema: 11, pregunta: "¿Qué son las provisiones?", opciones: ["Dotaciones para posibles obligaciones o pérdidas futuras", "Beneficios distribuidos", "Inversiones realizadas", "Gastos fijos"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué son las Sociedades de Garantía Recproca?", opciones: ["Facilitan acceso al crédito a pymes y autónomos", "Bancos tradicionales", "Aseguradoras", "Fondos de inversión"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué incluye el contrato de renting?", opciones: ["Mantenimiento, reparaciones y seguros", "Solo alquiler del bien", "Opción de compra obligatoria", "Propiedad inmediata"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué diferencia hay entre subvención y ayuda pública?", opciones: ["Subvención no se devuelve; ayuda sí", "Son lo mismo", "Ayuda es más cara", "Subvención es préstamo"], correcta: 0},
+            {tema: 11, pregunta: "¿Qué mide la cuenta de resultados?", opciones: ["Beneficio o pérdida generado por la empresa", "Situación patrimonial", "Liquidez", "Inversiones"], correcta: 0},
+
+            {tema: 12, pregunta: "¿Qué es un proceso de inducción?", opciones: ["Integración de nuevo empleado en la empresa", "Despido procedente", "Evaluación anual", "Promoción interna"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué evalúa la evaluación de desempeño?", opciones: ["Rendimiento y contribución del trabajador", "Solo errores", "Puntualidad únicamente", "Simpatía"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es la rotación de personal?", opciones: ["Frecuencia con que entran y salen trabajadores", "Cambio de turnos", "Ascensos internos", "Formación cruzada"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué beneficio tiene la formación continua?", opciones: ["Actualización de conocimientos y mejora de competencias", "Solo cumplir legislación", "Gasto innecesario", "Pérdida de tiempo"], correcta: 0},
+            {tema: 12, pregunta: "¿Qué es el clima laboral?", opciones: ["Ambiente de trabajo y relaciones interpersonales", "Temperatura de oficina", "Horario laboral", "Uniformes"], correcta: 0},
+
+            {tema: 13, pregunta: "¿Qué ejemplos son de propiedad intelectual?", opciones: ["Novelas, poesía, fotografías, software", "Patentes de inventos", "Marcas comerciales", "Diseños industriales"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué derecho otorga la patente?", opciones: ["Exclusividad de fabricación y comercialización por tiempo limitado", "Propiedad eterna", "Solo derecho moral", "Registro gratuito"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué diferencia hay entre marca y nombre comercial?", opciones: ["Marca designa productos; nombre comercial distingue empresa", "Son lo mismo", "Marca es más cara", "Nombre comercial solo para exportación"], correcta: 0},
+            {tema: 13, pregunta: "¿Para qué sirve registrar una marca?", opciones: ["Proteger signos distintivos e impedir uso por terceros", "Obligación legal", "Pagar menos impuestos", "Publicidad gratuita"], correcta: 0},
+            {tema: 13, pregunta: "¿Qué protege específicamente un diseño industrial?", opciones: ["Apariencia y aspecto estético externo de producto", "Funcionamiento técnico", "Marca del producto", "Proceso de fabricación"], correcta: 0}
+        ];
+
+        let allTests = {
+            all: [],
+            tema7: [],
+            tema9: [],
+            tema10: [],
+            tema11: [],
+            tema12: [],
+            tema13: []
+        };
+        let currentTest = null;
+        let currentTestType = '';
+        let userAnswers = [];
+
+        function generateTests() {
+            // Tests de todos los temas (50 tests)
+            for (let i = 1; i <= 50; i++) {
+                let test = [];
+                let availableQuestions = [...questionBank];
+                
+                for (let j = 0; j < 30; j++) {
+                    const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+                    test.push(availableQuestions[randomIndex]);
+                    availableQuestions.splice(randomIndex, 1);
+                }
+                
+                allTests.all.push(test);
+            }
+            
+            // Tests por tema individual (20 tests cada uno)
+            const temas = [7, 9, 10, 11, 12, 13];
+            temas.forEach(tema => {
+                for (let i = 1; i <= 20; i++) {
+                    let test = [];
+                    let temaQuestions = questionBank.filter(q => q.tema === tema);
+                    let availableQuestions = [...temaQuestions];
+                    
+                    for (let j = 0; j < 30; j++) {
+                        if (availableQuestions.length === 0) {
+                            availableQuestions = [...temaQuestions];
+                        }
+                        const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+                        test.push(availableQuestions[randomIndex]);
+                        availableQuestions.splice(randomIndex, 1);
+                    }
+                    
+                    allTests[`tema${tema}`].push(test);
+                }
+            });
+        }
+
+        function updateTestOptions() {
+            const testType = document.getElementById('testType').value;
+            const select = document.getElementById('testNumber');
+            select.innerHTML = '<option value="">-- Elige un test --</option>';
+            
+            if (!testType) {
+                select.innerHTML = '<option value="">-- Primero elige tipo de test --</option>';
+                return;
+            }
+            
+            const numTests = testType === 'all' ? 50 : 20;
+            for (let i = 1; i <= numTests; i++) {
+                const option = document.createElement('option');
+                option.value = i - 1;
+                option.textContent = `Test ${i}`;
+                select.appendChild(option);
+            }
+        }
+
+        function initializeApp() {
+            generateTests();
+        }
+
+        function startTest() {
+            const testType = document.getElementById('testType').value;
+            const select = document.getElementById('testNumber');
+            const selectedIndex = select.value;
+            
+            if (!testType || selectedIndex === '') {
+                alert('Por favor, selecciona el tipo de test y el número de test');
+                return;
+            }
+            
+            currentTestType = testType;
+            currentTest = allTests[testType][selectedIndex];
+            userAnswers = new Array(30).fill(null);
+            
+            document.getElementById('testSelector').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            
+            renderTest();
+        }
+
+        function renderTest() {
+            const container = document.getElementById('testContainer');
+            container.classList.remove('hidden');
+            
+            let html = '';
+            
+            currentTest.forEach((question, index) => {
+                html += `
+                    <div class="question-container">
+                        <div class="question-header">
+                            <div class="question-number">${index + 1}</div>
+                            <div class="question-text">${question.pregunta}</div>
+                        </div>
+                        <div class="options">
+                            ${question.opciones.map((opcion, optIndex) => `
+                                <div class="option">
+                                    <input type="radio" 
+                                           id="q${index}_opt${optIndex}" 
+                                           name="question${index}" 
+                                           value="${optIndex}"
+                                           onchange="saveAnswer(${index}, ${optIndex})">
+                                    <label for="q${index}_opt${optIndex}">${opcion}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="finishTest()">Finalizar Test</button>
+                    <button class="btn btn-secondary" onclick="resetApp()">Volver a Inicio</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function saveAnswer(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+        }
+
+        function finishTest() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+            
+            currentTest.forEach((question, index) => {
+                if (userAnswers[index] === null) {
+                    unanswered++;
+                } else if (userAnswers[index] === question.correcta) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+            
+            const correctPoints = correct * 0.33333;
+            const incorrectPoints = incorrect * 0.5;
+            const finalScore = correctPoints - incorrectPoints;
+            
+            showResults(correct, incorrect, unanswered, correctPoints, incorrectPoints, finalScore);
+        }
+
+        function showResults(correct, incorrect, unanswered, correctPoints, incorrectPoints, finalScore) {
+            document.getElementById('testContainer').classList.add('hidden');
+            const container = document.getElementById('resultsContainer');
+            container.classList.remove('hidden');
+            
+            let html = `
+                <div class="results-header">
+                    <h2>📊 Resultados del Test</h2>
+                    <div class="final-score">${finalScore.toFixed(2)} / 10</div>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card correct">
+                        <div class="result-number">${correct}</div>
+                        <div class="result-label">Preguntas acertadas</div>
+                        <div class="result-score" style="color: var(--color-success)">+${correctPoints.toFixed(2)} puntos</div>
+                    </div>
+                    
+                    <div class="result-card incorrect">
+                        <div class="result-number">${incorrect}</div>
+                        <div class="result-label">Preguntas falladas</div>
+                        <div class="result-score" style="color: var(--color-error)">-${incorrectPoints.toFixed(2)} puntos</div>
+                    </div>
+                    
+                    <div class="result-card unanswered">
+                        <div class="result-number">${unanswered}</div>
+                        <div class="result-label">Sin responder</div>
+                        <div class="result-score" style="color: var(--color-neutral)">0 puntos</div>
+                    </div>
+                </div>
+                
+                <div class="review-section">
+                    <h3 class="review-title">📝 Resumen del Test</h3>
+            `;
+            
+            currentTest.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                let status = 'unanswered';
+                let statusText = 'Sin responder';
+                
+                if (userAnswer !== null) {
+                    if (userAnswer === question.correcta) {
+                        status = 'correct';
+                        statusText = '✓ Correcta';
+                    } else {
+                        status = 'incorrect';
+                        statusText = '✗ Incorrecta';
+                    }
+                }
+                
+                html += `
+                    <div class="review-question ${status}">
+                        <div class="review-header">
+                            <div class="question-number">${index + 1}</div>
+                            <div class="review-status ${status}">${statusText}</div>
+                        </div>
+                        <div class="question-text">${question.pregunta}</div>
+                        <div class="review-options">
+                            ${question.opciones.map((opcion, optIndex) => {
+                                let optionClass = '';
+                                if (optIndex === question.correcta) {
+                                    optionClass = 'correct-answer';
+                                } else if (userAnswer === optIndex && optIndex !== question.correcta) {
+                                    optionClass = 'user-wrong';
+                                }
+                                
+                                let prefix = '';
+                                if (optIndex === question.correcta) {
+                                    prefix = '✓ Respuesta correcta: ';
+                                } else if (userAnswer === optIndex && optIndex !== question.correcta) {
+                                    prefix = '✗ Tu respuesta: ';
+                                }
+                                
+                                return `<div class="review-option ${optionClass}">${prefix}${opcion}</div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="resetApp()">Realizar Otro Test</button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            window.scrollTo(0, 0);
+        }
+
+        function resetApp() {
+            document.getElementById('testSelector').classList.remove('hidden');
+            document.getElementById('testContainer').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            document.getElementById('testNumber').value = '';
+            currentTest = null;
+            userAnswers = [];
+            window.scrollTo(0, 0);
+        }
+
+        initializeApp();
+    </script>
+</body>
+</html>
